@@ -151,16 +151,21 @@
   .proof .big{font-weight:900;font-size:clamp(64px,8vw,104px);line-height:.9;letter-spacing:-.02em;color:var(--encre)}
   .proof h3{font-size:20px;font-weight:800;text-transform:uppercase;line-height:1.15}
   .proof p{font-family:var(--serif);font-size:19px;line-height:1.4}
+  .credits{display:flex;flex-direction:column;justify-content:center;gap:30px;padding:8px 0}
+  .credit .by{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin-bottom:12px}
+  .credit .marks{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px}
+  .credit .marks a{display:block;transition:opacity .2s}
+  .credit .marks a:hover{opacity:.7}
+  .credit .marks img{display:block;width:auto}
+  .credit .m-symp{height:84px}
+  .credit .m-riva{height:34px}
+  .credit .m-wat{height:30px}
+  .credit .x{font-size:26px;font-weight:300;color:var(--gris)}
   .join{border:2px dashed var(--gris);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:16px}
   .join h3{font-size:24px;font-weight:900;text-transform:uppercase;line-height:1.05}
   .join p{font-family:var(--serif);font-size:19px;line-height:1.4}
   .eco{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
   .eco span{border:2px solid var(--noir);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
-  .eco.logos{gap:12px}
-  .eco.logos a{display:flex;align-items:center;justify-content:center;height:92px;width:190px;max-width:100%;padding:10px 22px;background:#fff;border:2px solid var(--noir);border-radius:18px;transition:transform .2s}
-  .eco.logos a:hover{transform:translateY(-2px)}
-  .eco.logos img{display:block;max-height:40px;max-width:136px;width:auto;height:auto}
-  .eco.logos img.symp{max-height:72px;max-width:110px}
   .join .btn{align-self:flex-start;margin-top:auto}
   .venue{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
   .shot{margin:0;border:2px solid var(--noir);border-radius:22px;overflow:hidden;background:var(--noir);position:relative;aspect-ratio:960/748;max-width:100%}
@@ -232,6 +237,7 @@
   .shot.empty{display:grid;place-items:center;background:var(--papier-clair);border-style:dashed;border-color:var(--gris)}
   .shot.empty span{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
   .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+  @media (max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}.pair .shot.empty{display:none}.shot figcaption{left:10px;bottom:10px;padding:5px 10px;font-size:10px}.shot .wip{top:10px;height:16px}}
   @media (max-width:900px){
     .day{grid-template-columns:minmax(0,1fr)}
     .times li{grid-template-columns:76px minmax(0,1fr);}
@@ -390,11 +396,9 @@
     <h2>New Health, by Symp × Riva.</h2>
     <p class="intro">Health is caught between medicine that steps in once you are really ill and longevity, which promises extra years to people who are already well. In between, tens of millions of people sleep badly or struggle with their digestion, skin, energy or hormones. New Health is the network of startups that look after them. Symp and Riva organise the Brussels edition, and WAT hosts it in its new garage. Companies from the network share the cost so the day stays free.</p>
     <div class="crew">
-      <div class="proof">
-        <h3>Organised by</h3>
-        <div class="eco logos"><a href="https://symp.co" target="_blank" rel="noopener"><img class="symp" src="logos/logo-symp.png" alt="Symp" width="219" height="147"></a><a href="https://riva.care" target="_blank" rel="noopener"><img src="logos/logo-riva.svg" alt="Riva" width="182" height="51"></a></div>
-        <h3 style="margin-top:14px">Hosted by</h3>
-        <div class="eco"><span>WAT</span></div>
+      <div class="credits">
+        <div class="credit"><span class="by">Organised by</span><div class="marks"><a href="https://symp.co" target="_blank" rel="noopener"><img class="m-symp" src="logos/logo-symp.png" alt="Symp" width="219" height="147"></a><span class="x">×</span><a href="https://riva.care" target="_blank" rel="noopener"><img class="m-riva" src="logos/logo-riva.svg" alt="Riva" width="182" height="51"></a></div></div>
+        <div class="credit"><span class="by">Hosted by</span><div class="marks"><a href="https://wat.com" target="_blank" rel="noopener"><img class="m-wat" src="logos/logo-wat-noir.png" alt="WAT" width="183" height="57"></a></div></div>
       </div>
       <div class="join">
         <h3>Partners</h3>
@@ -411,7 +415,8 @@
       <div>
         <div class="label" data-n="06">The venue</div>
         <h2>WAT Garage.</h2>
-        <p class="intro">A round glass Renault showroom in Brussels, under a concrete crown. WAT is moving in, and opens the floor to us for the day.</p>
+        <p class="intro">WAT is the tech hub Thibaud Elzière, co-founder of Hexa, is building in Brussels for Europe's early-stage founders. From 18 January 2027, up to 200 founders selected from across Europe will spend a year in the garage, with direct access to about forty partner funds. Health and biotech is one of the sectors it recruits from. Its permanent home, WAT(bxl), a 10,000 m² hub, opens next door later in 2027.</p>
+        <p class="intro" style="margin-top:18px">The garage is a former Renault showroom.</p>
         <ul class="facts">
           <li><b>SHAPE</b>Round, glass all around, the name still on the crown</li>
           <li><b>THE DAY</b>One stage, five corners, room for the food trucks</li>
@@ -439,8 +444,8 @@
 <section id="pre">
   <div class="wrap">
     <div class="label" data-n="07">Seats</div>
-    <h2>Up to 300 seats.</h2>
-    <p class="intro">Requests go through Luma and we read every one, as in Paris. Founders, investors, doctors and anyone working on everyday health are welcome to ask.</p>
+    <h2>Limited to 300 seats.</h2>
+    <p class="intro">The last one sold out in under a week, so act fast. Requests go through Luma and we read every one, as in Paris. Founders, investors, doctors and anyone working on everyday health are welcome to ask.</p>
     <div style="display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:32px">
       <a class="btn" href="https://luma.com/piwrmqkn" target="_blank" rel="noopener">Request a seat</a>
       <small style="color:var(--gris);font-size:13px">Opens Luma in a new tab</small>
