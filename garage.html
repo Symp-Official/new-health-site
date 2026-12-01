@@ -143,6 +143,11 @@
   .join p{font-family:var(--serif);font-size:19px;line-height:1.4}
   .eco{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
   .eco span{border:2px solid var(--noir);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
+  .eco.logos{gap:12px}
+  .eco.logos a{display:flex;align-items:center;justify-content:center;height:92px;width:190px;max-width:100%;padding:10px 22px;background:#fff;border:2px solid var(--noir);border-radius:18px;transition:transform .2s}
+  .eco.logos a:hover{transform:translateY(-2px)}
+  .eco.logos img{display:block;max-height:40px;max-width:136px;width:auto;height:auto}
+  .eco.logos img.symp{max-height:72px;max-width:110px}
   .join .btn{align-self:flex-start;margin-top:auto}
   .venue{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
   .shot{margin:0;border:2px solid var(--noir);border-radius:22px;overflow:hidden;background:var(--noir);position:relative;aspect-ratio:960/748;max-width:100%}
@@ -354,7 +359,7 @@
     <div class="crew">
       <div class="proof">
         <h3>Organised by</h3>
-        <div class="eco"><span>Symp</span><span>Riva</span></div>
+        <div class="eco logos"><a href="https://symp.co" target="_blank" rel="noopener"><img class="symp" src="logos/logo-symp.png" alt="Symp" width="219" height="147"></a><a href="https://riva.care" target="_blank" rel="noopener"><img src="logos/logo-riva.svg" alt="Riva" width="182" height="51"></a></div>
         <h3 style="margin-top:14px">Hosted by</h3>
         <div class="eco"><span>WAT</span></div>
       </div>
