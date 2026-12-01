@@ -72,6 +72,19 @@
   .hero .lede em{color:#fff}
   .hero .meta{display:flex;flex-wrap:wrap;gap:12px 28px;margin:34px 0 36px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--filet)}
   .hero .meta b{color:#fff}
+  .hero .hosts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin:34px 0 0}
+  .hero .hosts img{display:block;width:auto;filter:drop-shadow(0 1px 10px rgba(16,17,22,.5))}
+  .hero .hosts .l-symp{height:46px}
+  .hero .hosts .l-riva{height:26px;filter:brightness(0) invert(1) drop-shadow(0 1px 10px rgba(16,17,22,.5))}
+  .hero .hosts .l-wat{height:24px}
+  .hero .hosts .by{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--filet)}
+  .hero .hosts .x{font-size:22px;font-weight:700;color:var(--papier-clair)}
+  .hero .hosts .sep{width:1px;height:30px;background:rgba(243,243,246,.35);margin:0 6px}
+  @media (max-width:560px){.hero .hosts .sep{flex-basis:100%;height:0;margin:0}}
+  .hero .meta{margin-top:22px}
+  .hero .lede.triad{font-size:clamp(18px,1.9vw,24px);margin-top:14px;color:#fff;font-weight:500}
+  .room .how{margin-top:40px;max-width:780px;font-family:var(--serif);font-size:clamp(19px,1.8vw,22px);line-height:1.4}
+  .room .how b{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--encre);display:block;margin-bottom:8px}
   .hero .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
   .hero .cta small{color:var(--filet);font-size:13px}
   .hero .btn.ghost{color:var(--papier-clair);border-color:var(--papier-clair)}
@@ -264,6 +277,7 @@
   <div class="wrap">
     <a class="brand" href="./" style="text-decoration:none">New Health <i style="font-style:normal">Garage</i></a>
     <nav>
+      <a href="#room">The room</a>
       <a href="#paris">Paris</a>
       <a href="#day">The day</a>
       <a href="#floor">The floor</a>
@@ -281,8 +295,17 @@
     <div class="tag"><i></i>New Health · second edition</div>
     <h1><span class="nh">New Health</span>Garage</h1>
     <p class="lede">Every great tech company started in a garage. European health tech never had one. <em>On 28 January, it gets one in Brussels.</em></p>
+    <p class="lede triad">Founders, doctors and investors need each other. For one day, they share a room.</p>
+    <div class="hosts">
+      <span class="by">By</span>
+      <img class="l-symp" src="logos/logo-symp-blanc.png" alt="Symp" width="440" height="295">
+      <span class="x">×</span>
+      <img class="l-riva" src="logos/logo-riva.svg" alt="Riva" width="182" height="51">
+      <span class="sep"></span>
+      <span class="by">Hosted by</span>
+      <img class="l-wat" src="logos/logo-wat-blanc.png" alt="WAT" width="183" height="57">
+    </div>
     <div class="meta">
-      <span><b>By Symp × Riva</b></span>
       <span><b>WAT Garage</b> · Brussels</span>
       <span><b>Thursday</b> · 28 January 2027</span>
       <span><b>One day</b> · free</span>
@@ -296,13 +319,27 @@
 <div class="stripe" aria-hidden="true"></div>
 
 <div class="ticker" aria-hidden="true"><div>
-  <span>Paris · sold out</span><span class="dot">●</span><span>Brussels · 28.01.2027</span><span class="dot">●</span><span>New Health by Symp × Riva</span><span class="dot">●</span><span>One stage · five corners</span><span class="dot">●</span><span>Distribution is the hard part</span><span class="dot">●</span><span>Paris · sold out</span><span class="dot">●</span><span>Brussels · 28.01.2027</span><span class="dot">●</span><span>New Health by Symp × Riva</span><span class="dot">●</span><span>One stage · five corners</span><span class="dot">●</span><span>Distribution is the hard part</span><span class="dot">●</span><span>Paris · sold out</span><span class="dot">●</span><span>Brussels · 28.01.2027</span><span class="dot">●</span><span>New Health by Symp × Riva</span><span class="dot">●</span><span>One stage · five corners</span><span class="dot">●</span><span>Distribution is the hard part</span><span class="dot">●</span><span>Paris · sold out</span><span class="dot">●</span><span>Brussels · 28.01.2027</span><span class="dot">●</span><span>New Health by Symp × Riva</span><span class="dot">●</span><span>One stage · five corners</span><span class="dot">●</span><span>Distribution is the hard part</span><span class="dot">●</span>
+  <span>Paris · sold out</span><span class="dot">●</span><span>Brussels · 28.01.2027</span><span class="dot">●</span><span>New Health by Symp × Riva</span><span class="dot">●</span><span>One stage · five corners</span><span class="dot">●</span><span>Distribution is the hard part</span><span class="dot">●</span><span>Founders · doctors · investors</span><span class="dot">●</span><span>Paris · sold out</span><span class="dot">●</span><span>Brussels · 28.01.2027</span><span class="dot">●</span><span>New Health by Symp × Riva</span><span class="dot">●</span><span>One stage · five corners</span><span class="dot">●</span><span>Distribution is the hard part</span><span class="dot">●</span><span>Founders · doctors · investors</span><span class="dot">●</span><span>Paris · sold out</span><span class="dot">●</span><span>Brussels · 28.01.2027</span><span class="dot">●</span><span>New Health by Symp × Riva</span><span class="dot">●</span><span>One stage · five corners</span><span class="dot">●</span><span>Distribution is the hard part</span><span class="dot">●</span><span>Founders · doctors · investors</span><span class="dot">●</span><span>Paris · sold out</span><span class="dot">●</span><span>Brussels · 28.01.2027</span><span class="dot">●</span><span>New Health by Symp × Riva</span><span class="dot">●</span><span>One stage · five corners</span><span class="dot">●</span><span>Distribution is the hard part</span><span class="dot">●</span><span>Founders · doctors · investors</span><span class="dot">●</span>
 </div></div>
+
+<section id="room" class="room">
+  <div class="wrap">
+    <div class="label" data-n="01">The room</div>
+    <h2>Founders, doctors, investors.</h2>
+    <p class="intro">A health app can now be built in a weekend. Getting a doctor to trust it and an investor to back it still takes meeting them. We make the introductions.</p>
+    <div class="grid">
+      <div class="card"><h3>Founders</h3><p>Doctors who trust the product enough to recommend it. Investors who fund the next step.</p></div>
+      <div class="card"><h3>Doctors</h3><p>Founders who build what their patients lack and bring doctors in from the start. Investors who keep those products going after the pilot.</p></div>
+      <div class="card"><h3>Investors</h3><p>Founders worth backing. Doctors who can say which products hold up in practice.</p></div>
+    </div>
+    <p class="how"><b>How we introduce you</b>Before the day, we ask every guest who they want to meet. 48 hours before, each guest gets up to three introductions by email. On the day, doctors and founders meet in corner A, investors in corner B.</p>
+  </div>
+</section>
 
 <section id="paris">
   <div class="wrap paris">
     <div>
-      <div class="label" data-n="01">Where it started</div>
+      <div class="label" data-n="02">Where it started</div>
       <span class="stamp">Sold out</span>
       <p class="big">350+<small>requests for 150 seats</small></p>
     </div>
@@ -315,7 +352,7 @@
 
 <section id="day">
   <div class="wrap">
-    <div class="label" data-n="02">The day</div>
+    <div class="label" data-n="03">The day</div>
     <h2>One stage, one talk at a time.</h2>
     <p class="intro">Reaching people is the hard part. Four of the talks cover the four ways a health startup gets to people: through insurers, directly, through doctors, and through places.</p>
     <p class="intro" style="margin-top:18px">Each talk runs 45 minutes, with a moderator and up to three speakers. Between talks, the floor opens into five corners. Speakers are announced here as they confirm.</p>
@@ -339,7 +376,7 @@
 
 <section id="floor" class="floor">
   <div class="wrap">
-    <div class="label" data-n="03">The floor</div>
+    <div class="label" data-n="04">The floor</div>
     <h2>Five corners, open at every break.</h2>
     <p class="intro">When the stage pauses, pick a corner.</p>
     <div class="todo">
@@ -354,7 +391,7 @@
 
 <section id="hosts">
   <div class="wrap">
-    <div class="label" data-n="04">Who's behind it</div>
+    <div class="label" data-n="05">Who's behind it</div>
     <h2>New Health, by Symp × Riva.</h2>
     <p class="intro">New Health is the network of startups that look after everyday health. Symp and Riva organise the Brussels edition, and WAT hosts it in its new garage. Companies from the network share the cost so the day stays free.</p>
     <div class="crew">
@@ -377,7 +414,7 @@
   <div class="wrap">
     <div class="venue">
       <div>
-        <div class="label" data-n="05">The venue</div>
+        <div class="label" data-n="06">The venue</div>
         <h2>WAT Garage.</h2>
         <p class="intro">A round glass Renault showroom in Brussels, under a concrete crown. WAT is moving in, and opens the floor to us for the day.</p>
         <ul class="facts">
@@ -406,10 +443,9 @@
 
 <section id="pre">
   <div class="wrap">
-    <div class="label" data-n="06">Seats</div>
+    <div class="label" data-n="07">Seats</div>
     <h2>Up to 300 seats.</h2>
-    <p class="intro">A health app can now be built in a weekend. Getting a doctor to trust it and an investor to back it still takes meeting them. Before the day, we ask every guest who they want to meet. 48 hours before, each guest gets up to three introductions by email, and the meetings happen in the corners.</p>
-    <p class="intro" style="margin-top:18px">Requests go through Luma and we read every one, as in Paris. Founders, investors, doctors and anyone working on everyday health are welcome to ask.</p>
+    <p class="intro">Requests go through Luma and we read every one, as in Paris. Founders, investors, doctors and anyone working on everyday health are welcome to ask.</p>
     <div style="display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:32px">
       <a class="btn" href="https://luma.com/piwrmqkn" target="_blank" rel="noopener">Request a seat</a>
       <small style="color:var(--gris);font-size:13px">Opens Luma in a new tab</small>
@@ -419,7 +455,7 @@
 
 <section id="counter">
   <div class="wrap">
-    <div class="label" data-n="07">Asked at the counter</div>
+    <div class="label" data-n="08">Asked at the counter</div>
     <h2>Questions.</h2>
     <div class="faq">
       <details open><summary>Is it free?</summary><p>Yes. Because it's free, we read every request one by one.</p></details>
