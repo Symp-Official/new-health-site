@@ -26,7 +26,7 @@
 <style>
   :root{
     --encre:#15239B; --encre-clair:#3C48B8; --noir:#101116;
-    --papier:#E8E8EC; --papier-clair:#F3F3F6; --gris:#5C5E6B; --filet:#C9C9D2;
+    --papier:#E8E8EC; --papier-clair:#F3F3F6; --gris:#5C5E6B; --filet:#C9C9D2; --jaune:#FFF30F;
     --sans:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
     --serif:"Newsreader",Georgia,"Times New Roman",serif;
     --pad-l:max(clamp(16px,4vw,48px), env(safe-area-inset-left, 0px));
@@ -83,6 +83,23 @@
   @media (max-width:560px){.hero .hosts .sep{flex-basis:100%;height:0;margin:0}}
   .hero .meta{margin-top:22px}
   .hero .lede.triad{font-size:clamp(18px,1.9vw,24px);margin-top:14px;color:#fff;font-weight:500}
+  .room-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:center}
+  .why{list-style:none;margin-top:32px;border-top:2px solid var(--noir);max-width:640px}
+  .why li{padding:14px 0;border-bottom:1px solid var(--filet);font-family:var(--serif);font-size:clamp(17px,1.5vw,19px);line-height:1.4}
+  .why li span{display:block;font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--encre);margin-bottom:3px}
+  .tri{width:100%;max-width:440px;justify-self:center;overflow:visible}
+  .tri .ring{fill:none;stroke:var(--filet);stroke-width:2;stroke-dasharray:4 7}
+  .tri .edge{fill:none;stroke:var(--noir);stroke-width:2}
+  .tri .spark{fill:var(--jaune);stroke:var(--noir);stroke-width:1.5}
+  .tri .orbit{transform-origin:200px 200px;animation:orbit 90s linear infinite}
+  .tri .node{transform-box:fill-box;transform-origin:center;animation:orbit 90s linear infinite reverse}
+  .tri .node circle{fill:var(--encre)}
+  .tri text{font-family:var(--sans);font-weight:800;font-size:12.5px;letter-spacing:.08em;text-anchor:middle;fill:var(--papier-clair)}
+  .tri .core{fill:var(--jaune);stroke:var(--noir);stroke-width:2}
+  .tri .core-t{fill:var(--noir);font-weight:900;font-size:14px}
+  @keyframes orbit{to{transform:rotate(360deg)}}
+  @media (max-width:900px){.room-split{grid-template-columns:minmax(0,1fr)}.tri{max-width:340px}}
+  @media (prefers-reduced-motion:reduce){.tri .orbit,.tri .node{animation:none}.tri .spark{display:none}}
   .room .how{margin-top:40px;max-width:780px;font-family:var(--serif);font-size:clamp(19px,1.8vw,22px);line-height:1.4}
   .room .how b{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--encre);display:block;margin-bottom:8px}
   .hero .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
@@ -97,7 +114,7 @@
   .ticker{background:var(--encre);color:var(--papier-clair);overflow:hidden;white-space:nowrap;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:14px;padding:12px 0}
   .ticker div{display:inline-block;animation:tick 38s linear infinite}
   .ticker span{margin:0 22px;opacity:.95}
-  .ticker span.dot{opacity:.5;margin:0}
+  .ticker span.dot{margin:0;color:var(--jaune)}
   @keyframes tick{to{transform:translateX(-50%)}}
 
   section{padding:clamp(64px,9vw,120px) 0;border-bottom:2px solid var(--noir)}
@@ -232,6 +249,13 @@
   .times b{display:block;font-weight:800;text-transform:uppercase;font-size:16px;line-height:1.2}
   .times small{display:block;color:var(--gris);font-size:15px;margin-top:4px}
   .times li.tbc time{color:var(--gris)}
+  .times li .who{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  /* intervenants : <span class="p mod"><b>Nom</b> Organisation</span> pour le modérateur, <span class="p"><b>Nom</b> Organisation</span> pour chaque intervenant */
+  .who .p{display:inline-flex;align-items:baseline;gap:6px;font-size:12px;font-weight:600;line-height:1.2;border:1.5px solid var(--noir);border-radius:999px;padding:4px 11px;color:var(--noir)}
+  .who .p b{font-size:12px;text-transform:none;display:inline;font-weight:800}
+  .who .p.mod{background:var(--jaune);border-color:var(--jaune)}
+  .who .p.soon{border-style:dashed;border-color:var(--gris);color:var(--gris);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+  .who .p.mod.soon{border-style:solid;border-color:var(--jaune);color:var(--noir)}
   .times li.tbc b{color:var(--gris)}
   .bay .pill{margin-top:auto;color:var(--papier-clair)}
   .shot.empty{display:grid;place-items:center;background:var(--papier-clair);border-style:dashed;border-color:var(--gris)}
@@ -331,8 +355,32 @@
 <section id="room" class="room">
   <div class="wrap">
     <div class="label" data-n="01">The room</div>
-    <h2>Founders, doctors, investors.</h2>
-    <p class="intro">A health app can now be built in a weekend. Getting a doctor to trust it and an investor to back it still takes meeting them.</p>
+    <div class="room-split">
+      <div>
+        <h2>Founders, doctors, investors.</h2>
+        <p class="intro">A health app can now be built in a weekend. Getting a doctor to trust it and an investor to back it still takes meeting them.</p>
+        <ul class="why">
+          <li><span>Founders</span>Meet investors, and the doctors who can check your product or join your scientific board.</li>
+          <li><span>Doctors</span>Meet the startups looking for a medical lead or an advisor, and see what is being built in your field.</li>
+          <li><span>Investors</span>Meet the companies, and the doctors who can tell you whether the science holds.</li>
+        </ul>
+      </div>
+      <svg class="tri" viewBox="0 0 400 400" role="img" aria-label="Founders, doctors and investors around New Health">
+        <circle class="ring" cx="200" cy="200" r="130"/>
+        <g class="orbit">
+          <path class="edge" d="M200,70 L312.6,265 L87.4,265 Z"/>
+          <circle class="spark" r="5"><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear" path="M200,70 L312.6,265"/></circle>
+          <circle class="spark" r="5"><animateMotion dur="6s" begin="-2s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear" path="M312.6,265 L87.4,265"/></circle>
+          <circle class="spark" r="5"><animateMotion dur="5.5s" begin="-4s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear" path="M87.4,265 L200,70"/></circle>
+          <g class="node"><circle cx="200" cy="70" r="50"/><text x="200" y="74">FOUNDERS</text></g>
+          <g class="node"><circle cx="312.6" cy="265" r="50"/><text x="312.6" y="269">DOCTORS</text></g>
+          <g class="node"><circle cx="87.4" cy="265" r="50"/><text x="87.4" y="269">INVESTORS</text></g>
+        </g>
+        <circle class="core" cx="200" cy="200" r="48"/>
+        <text class="core-t" x="200" y="196">NEW</text>
+        <text class="core-t" x="200" y="214">HEALTH</text>
+      </svg>
+    </div>
     <p class="how"><b>How we introduce you</b>Before the day, we ask every guest who they want to meet. 48 hours before, each guest gets up to three introductions by email. On the day, doctors and founders meet in corner A, investors in corner B.</p>
   </div>
 </section>
@@ -356,21 +404,22 @@
     <div class="label" data-n="03">The day</div>
     <h2>One stage, one talk at a time.</h2>
     <p class="intro">Doctors are stretched thin, AI is taking on part of the daily work of the clinic, people track their sleep and heart rate every day, and care is moving out of the hospital into clinics, gyms and workplaces. The talks start from these changes, and from the two questions founders keep asking: who pays, and how the product reaches people.</p>
-    <p class="intro" style="margin-top:18px">Each talk runs 45 minutes, with a moderator and up to three speakers. Between talks, the floor opens into five corners. Speakers are announced here as they confirm.</p>
+    <p class="intro" style="margin-top:18px">Talks run 30 to 45 minutes, with a moderator and up to three speakers. Between talks, the floor opens into five corners. Speakers are announced here as they confirm.</p>
     <ul class="times" style="margin-top:40px">
       <li><time>08:30</time><div><b>Doors and coffee</b><small>Coffee and something to eat, on us.</small></div></li>
       <li><time>09:15</time><div><b>Opening: New Health</b><small>Symp and Riva open the day with the manifesto and the network behind it.</small></div></li>
-      <li><time>09:30</time><div><b>Who pays: working with insurers and mutualities</b><small>When the customer isn't the one paying. How a health startup gets listed, paid and renewed by an insurer or a mutuality, and what evidence they ask for.</small></div><span class="pill soon">Speakers · to come</span></li>
-      <li><time>10:15</time><div><b>AI and the data layer</b><small>Sleep, heart rate, digestion, measured every day. What AI and connected devices already change in following someone's health over time.</small></div><span class="pill soon">Speakers · to come</span></li>
+      <li><time>09:30</time><div><b>AI and the data layer</b><small>Sleep, heart rate and digestion are measured every day. Who holds this data, what it changes in following someone's health, and whether a few large platforms end up running it.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
+      <li><time>10:15</time><div><b>Who pays: working with insurers and mutualities</b><small>When the customer isn't the one paying. How a health startup gets listed, paid and renewed by an insurer or a mutuality, and what evidence they ask for.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
       <li class="tbc"><time>11:00</time><div><b>Break</b><small>Corners open.</small></div></li>
-      <li><time>11:30</time><div><b>Distribution: reaching people directly</b><small>People no longer wait for a referral. Founders on where their first customers came from, and why they stayed.</small></div><span class="pill soon">Speakers · to come</span></li>
+      <li><time>11:30</time><div><b>First customers</b><small>Founders compare how they found their first customers, through their own content, paid creators, hospitals or insurers, and how long each route took.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
       <li class="tbc"><time>12:15</time><div><b>Lunch</b><small>Healthy food trucks drive into the garage.</small></div></li>
-      <li><time>13:30</time><div><b>What doctors wish founders knew</b><small>Doctors and practitioners on what they need before they trust a product, and how to work with them.</small></div><span class="pill soon">Speakers · to come</span></li>
-      <li><time>14:15</time><div><b>The future of the clinic</b><small>Clinics, gyms, clubs and workplaces are starting to share one job. What a place for health looks like when most of the follow-up happens online.</small></div><span class="pill soon">Speakers · to come</span></li>
-      <li class="tbc"><time>15:00</time><div><b>Break and two-minute pitches</b><small>Startups pitch in the investors corner and get a first reaction on the spot.</small></div></li>
-      <li><time>15:45</time><div><b>What investors back</b><small>European funds on where the money goes in everyday health, B2C or B2B.</small></div><span class="pill soon">Speakers · to come</span></li>
-      <li><time>16:30</time><div><b>Closing: making it work across Europe</b><small>One continent, many health systems. With the European Health Data Space now law, what changes for a startup selling in several countries.</small></div><span class="pill soon">Speakers · to come</span></li>
-      <li class="tbc"><time>17:15</time><div><b>Drinks</b><small>Until late.</small></div></li>
+      <li><time>13:30</time><div><b>The end of doctors?</b><small>Software now writes up consultations and sorts test results. Doctors and founders on which tasks can go to software, which need a person, and how doctors and startups can work together on the rest.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
+      <li><time>14:15</time><div><b>The future of the clinic</b><small>Clinics, gyms, clubs and workplaces are starting to share one job. What a place for health looks like when most of the follow-up happens online.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
+      <li class="tbc"><time>15:00</time><div><b>Break and pitch tables</b><small>Investors open two-minute slots at their tables. Startups book one and get a first reaction face to face.</small></div></li>
+      <li><time>15:45</time><div><b>What investors back, stage by stage</b><small>Pre-seed, seed and Series A investors on what they look for at each stage, and what a health startup needs to show before its next round.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
+      <li><time>16:30</time><div><b>Making it work across Europe</b><small>One continent, many health systems. Policymakers and founders on why selling in several countries is still hard, and what would make it easier now that the European Health Data Space is law.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
+      <li><time>17:00</time><div><b>Closing: what New Health does next</b><small>Symp and Riva on what the network has done since Paris and what comes next.</small></div></li>
+      <li class="tbc"><time>17:30</time><div><b>Drinks</b><small>Until late.</small></div></li>
     </ul>
   </div>
 </section>
@@ -445,7 +494,7 @@
   <div class="wrap">
     <div class="label" data-n="07">Seats</div>
     <h2>Limited to 300 seats.</h2>
-    <p class="intro">The last one sold out in under a week, so act fast. Requests go through Luma and we read every one, as in Paris. Founders, investors, doctors and anyone working on everyday health are welcome to ask.</p>
+    <p class="intro">The last one sold out in under a week, so act fast. Requests go through Luma and we read every one, as in Paris. The form asks who you are and what you are looking for, and we use your answers to approve seats and plan introductions. Founders, investors, doctors and anyone working on everyday health are welcome to ask.</p>
     <div style="display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:32px">
       <a class="btn" href="https://luma.com/piwrmqkn" target="_blank" rel="noopener">Request a seat</a>
       <small style="color:var(--gris);font-size:13px">Opens Luma in a new tab</small>
@@ -460,7 +509,7 @@
     <div class="faq">
       <details open><summary>Is it free?</summary><p>Yes. Because it's free, we read every request one by one.</p></details>
       <details><summary>Is lunch included?</summary><p>Morning coffee is on us. At lunch, healthy food trucks drive into the garage, and lunch is on you.</p></details>
-      <details><summary>Can my startup pitch?</summary><p>Yes, for two minutes in the investors corner at 15:00. Say so in your Luma request.</p></details>
+      <details><summary>Can my startup pitch?</summary><p>Yes. At 15:00, investors open two-minute slots at their tables and startups book one. Say in your Luma request that you are looking for investors.</p></details>
       <details><summary>Do I have to stay all day?</summary><p>No. Come for the talks you care about.</p></details>
       <details><summary>Is this a longevity event?</summary><p>No. It's about how companies that help people feel better day to day get built, funded and trusted.</p></details>
       <details><summary>Why Brussels?</summary><p>It's the capital of Europe, less than two hours by train from Paris, Amsterdam and Cologne.</p></details>
