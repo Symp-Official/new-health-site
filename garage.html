@@ -87,37 +87,15 @@
   .why{list-style:none;margin-top:32px;border-top:2px solid var(--noir);max-width:640px}
   .why li{padding:14px 0;border-bottom:1px solid var(--filet);font-family:var(--serif);font-size:clamp(17px,1.5vw,19px);line-height:1.4}
   .why li span{display:block;font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--encre);margin-bottom:3px}
-  .scope{position:relative;justify-self:center;width:100%;max-width:560px;background:var(--noir);border-radius:22px;padding:18px 18px 14px;box-shadow:0 0 0 2px var(--noir),0 30px 60px -30px rgba(16,17,22,.6)}
-  .scope svg{display:block;width:100%;height:auto;overflow:visible}
-  .scope figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--filet)}
-  .scope figcaption span:first-child{color:var(--jaune)}
-  .scope .rings circle{fill:none;stroke:var(--papier);stroke-opacity:.16;stroke-width:1}
-  .scope .ticks line{stroke:var(--papier);stroke-opacity:.3;stroke-width:1}
-  .scope .cross line{stroke:var(--papier);stroke-opacity:.12;stroke-width:1}
-  .scope .sweep{transform-origin:300px 300px;animation:sweep 9s linear infinite}
-  .scope .sweep path{fill:var(--jaune);fill-opacity:.012}
-  .scope .beam{stroke:var(--jaune);stroke-opacity:.7;stroke-width:1.5}
-  .scope .edge{fill:none;stroke:var(--papier);stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:3 6}
-  .scope .signal{fill:none;stroke:var(--jaune);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:26 1013;animation:signal 6s linear infinite}
-  .scope .spokes line{stroke:var(--papier);stroke-opacity:.18;stroke-width:1;stroke-dasharray:2 5}
-  .scope .core{fill:var(--jaune)}
-  .scope .core-t{font-family:var(--sans);font-weight:900;font-size:15px;letter-spacing:.06em;text-anchor:middle;fill:var(--noir)}
-  .scope .ping{fill:none;stroke:var(--jaune);stroke-width:1.5;transform-origin:300px 300px;animation:ping 3s ease-out infinite}
-  .scope .ping.p2{animation-delay:-1.5s}
-  .scope .blip{animation:blip 9s linear infinite}
-  .scope .halo{fill:url(#scBloom);opacity:0}
-  .scope .box{fill:var(--noir);stroke:var(--papier);stroke-opacity:.35;stroke-width:1}
-  .scope .corner{fill:none;stroke:var(--jaune);stroke-width:2}
-  .scope .lab{font-family:var(--sans);font-weight:900;font-size:18px;letter-spacing:.1em;text-anchor:middle;fill:var(--papier-clair)}
-  .scope .sub{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.18em;text-anchor:middle;fill:var(--jaune)}
-  @keyframes sweep{to{transform:rotate(360deg)}}
-  @keyframes signal{to{stroke-dashoffset:-1039}}
-  @keyframes ping{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.6);opacity:0}}
-  @keyframes blip{0%{filter:drop-shadow(0 0 6px #FFF30F) drop-shadow(0 0 18px rgba(255,243,15,.55))}14%,100%{filter:none}}
-  @keyframes blipHalo{0%{opacity:1}20%,100%{opacity:0}}
-  .scope .blip .halo{animation:blipHalo 9s linear infinite;animation-delay:inherit}
-  @media (max-width:900px){.room-split{grid-template-columns:minmax(0,1fr)}.scope{max-width:440px}}
-  @media (prefers-reduced-motion:reduce){.scope .sweep,.scope .signal,.scope .ping,.scope .blip,.scope .blip .halo{animation:none}.scope .ping{display:none}}
+  /* trois profils, une salle : diagramme de Venn aux couleurs de la page, les recoupements en rayures du garage */
+  .venn{justify-self:center;width:100%;max-width:540px}
+  .venn svg{display:block;width:100%;height:auto;overflow:hidden}
+  .venn .ring{fill:none;stroke:var(--noir);stroke-width:3}
+  .venn .core{fill:var(--encre)}
+  .venn .core-t{font-family:var(--sans);font-weight:900;font-size:17px;letter-spacing:.06em;text-anchor:middle;fill:var(--papier-clair)}
+  .venn .lab{font-family:var(--sans);font-weight:900;font-size:21px;letter-spacing:.05em;text-anchor:middle;fill:var(--noir)}
+  .venn .sub{font-family:var(--serif);font-style:italic;font-size:19px;text-anchor:middle;fill:var(--encre)}
+  @media (max-width:900px){.room-split{grid-template-columns:minmax(0,1fr)}.venn{max-width:440px}}
   .room .how{margin-top:40px;max-width:780px;font-family:var(--serif);font-size:clamp(19px,1.8vw,22px);line-height:1.4}
   .room .how b{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--encre);display:block;margin-bottom:8px}
   .hero .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
@@ -383,29 +361,24 @@
           <li><span>Investors</span>Meet the companies, and the doctors who can tell you whether the science holds.</li>
         </ul>
       </div>
-      <figure class="scope">
-        <svg viewBox="0 0 600 600" role="img" aria-label="Founders bring the product, doctors the trust, investors the capital. New Health puts them in one room.">
+      <figure class="venn">
+        <svg viewBox="40 40 520 480" role="img" aria-label="Founders bring the product, doctors the trust, investors the capital. New Health is where the three meet.">
           <defs>
-            <radialGradient id="scBloom" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF30F" stop-opacity=".16"/><stop offset=".55" stop-color="#FFF30F" stop-opacity=".03"/><stop offset="1" stop-color="#FFF30F" stop-opacity="0"/></radialGradient>
-            <pattern id="scDots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#E8E8EC" fill-opacity=".09"/></pattern>
+            <circle id="vF" cx="300.0" cy="208.0" r="150"><animate id="vFx" attributeName="cx" from="300.0" to="300.0" dur="1.3s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .15 1"/><animate id="vFy" attributeName="cy" from="100.0" to="208.0" dur="1.3s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .15 1"/><animate attributeName="cx" values="300.0;300.0;300.0" dur="7s" begin="vFy.end" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/><animate attributeName="cy" values="208.0;196.0;208.0" dur="7s" begin="vFy.end" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/></circle><circle id="vD" cx="379.7" cy="346.0" r="150"><animate id="vDx" attributeName="cx" from="473.2" to="379.7" dur="1.3s" begin="vFy.begin+0.12s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .15 1"/><animate id="vDy" attributeName="cy" from="400.0" to="346.0" dur="1.3s" begin="vFy.begin+0.12s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .15 1"/><animate attributeName="cx" values="379.7;390.1;379.7" dur="7s" begin="vDy.end" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/><animate attributeName="cy" values="346.0;352.0;346.0" dur="7s" begin="vDy.end" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/></circle><circle id="vI" cx="220.3" cy="346.0" r="150"><animate id="vIx" attributeName="cx" from="126.8" to="220.3" dur="1.3s" begin="vFy.begin+0.24s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .15 1"/><animate id="vIy" attributeName="cy" from="400.0" to="346.0" dur="1.3s" begin="vFy.begin+0.24s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .15 1"/><animate attributeName="cx" values="220.3;209.9;220.3" dur="7s" begin="vIy.end" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/><animate attributeName="cy" values="346.0;352.0;346.0" dur="7s" begin="vIy.end" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/></circle>
+            <pattern id="vHatch" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="28" height="28" fill="#E8E8EC"/><g><rect x="0" width="14" height="28" fill="#15239B"/><rect x="-28" width="14" height="28" fill="#15239B"/><rect x="28" width="14" height="28" fill="#15239B"/><animateTransform attributeName="transform" type="translate" from="0 0" to="28 0" dur="2.4s" begin="vIy.end" repeatCount="indefinite"/></g></pattern>
+            <clipPath id="vcF"><use href="#vF"/></clipPath>
+            <clipPath id="vcD"><use href="#vD"/></clipPath>
+            <clipPath id="vcI"><use href="#vI"/></clipPath>
           </defs>
-          <circle cx="300" cy="300" r="280" fill="url(#scDots)"/>
-          <circle cx="300" cy="300" r="280" fill="url(#scBloom)"/>
-          <g class="rings"><circle cx="300" cy="300" r="70"/><circle cx="300" cy="300" r="140"/><circle cx="300" cy="300" r="210"/><circle cx="300" cy="300" r="280"/></g>
-          <g class="ticks"><line x1="572.0" y1="300.0" x2="580.0" y2="300.0"/><line x1="567.9" y1="347.2" x2="575.7" y2="348.6"/><line x1="555.6" y1="393.0" x2="563.1" y2="395.8"/><line x1="535.6" y1="436.0" x2="542.5" y2="440.0"/><line x1="508.4" y1="474.8" x2="514.5" y2="480.0"/><line x1="474.8" y1="508.4" x2="480.0" y2="514.5"/><line x1="436.0" y1="535.6" x2="440.0" y2="542.5"/><line x1="393.0" y1="555.6" x2="395.8" y2="563.1"/><line x1="347.2" y1="567.9" x2="348.6" y2="575.7"/><line x1="300.0" y1="572.0" x2="300.0" y2="580.0"/><line x1="252.8" y1="567.9" x2="251.4" y2="575.7"/><line x1="207.0" y1="555.6" x2="204.2" y2="563.1"/><line x1="164.0" y1="535.6" x2="160.0" y2="542.5"/><line x1="125.2" y1="508.4" x2="120.0" y2="514.5"/><line x1="91.6" y1="474.8" x2="85.5" y2="480.0"/><line x1="64.4" y1="436.0" x2="57.5" y2="440.0"/><line x1="44.4" y1="393.0" x2="36.9" y2="395.8"/><line x1="32.1" y1="347.2" x2="24.3" y2="348.6"/><line x1="28.0" y1="300.0" x2="20.0" y2="300.0"/><line x1="32.1" y1="252.8" x2="24.3" y2="251.4"/><line x1="44.4" y1="207.0" x2="36.9" y2="204.2"/><line x1="64.4" y1="164.0" x2="57.5" y2="160.0"/><line x1="91.6" y1="125.2" x2="85.5" y2="120.0"/><line x1="125.2" y1="91.6" x2="120.0" y2="85.5"/><line x1="164.0" y1="64.4" x2="160.0" y2="57.5"/><line x1="207.0" y1="44.4" x2="204.2" y2="36.9"/><line x1="252.8" y1="32.1" x2="251.4" y2="24.3"/><line x1="300.0" y1="28.0" x2="300.0" y2="20.0"/><line x1="347.2" y1="32.1" x2="348.6" y2="24.3"/><line x1="393.0" y1="44.4" x2="395.8" y2="36.9"/><line x1="436.0" y1="64.4" x2="440.0" y2="57.5"/><line x1="474.8" y1="91.6" x2="480.0" y2="85.5"/><line x1="508.4" y1="125.2" x2="514.5" y2="120.0"/><line x1="535.6" y1="164.0" x2="542.5" y2="160.0"/><line x1="555.6" y1="207.0" x2="563.1" y2="204.2"/><line x1="567.9" y1="252.8" x2="575.7" y2="251.4"/></g>
-          <g class="cross"><line x1="20" y1="300" x2="580" y2="300"/><line x1="300" y1="20" x2="300" y2="580"/></g>
-          <g class="sweep"><path d="M300 300 L580 300 A280 280 0 0 0 579.6 285.8 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 578.6 271.5 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 576.7 257.4 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 574.2 243.4 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 571.0 229.5 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 567.0 215.8 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 562.4 202.3 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 557.1 189.1 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 551.1 176.2 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 544.5 163.5 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 537.2 151.3 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 529.4 139.4 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 520.9 127.9 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 511.9 116.9 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 502.3 106.4 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 492.1 96.3 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 481.5 86.8 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 470.5 77.9 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 458.9 69.5 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 447.0 61.7 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 434.7 54.5 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 422.0 48.0 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 409.0 42.1 Z"/><path d="M300 300 L580 300 A280 280 0 0 0 395.8 36.9 Z"/><line class="beam" x1="300" y1="300" x2="580" y2="300"/></g>
-          <path class="edge" d="M300.0 100.0 L473.2 400.0 L126.8 400.0 Z"/>
-          <path class="signal" d="M300.0 100.0 L473.2 400.0 L126.8 400.0 Z"/>
-          <g class="spokes"><line x1="300" y1="300" x2="300.0" y2="100.0"/><line x1="300" y1="300" x2="473.2" y2="400.0"/><line x1="300" y1="300" x2="126.8" y2="400.0"/></g>
-          <circle class="ping" cx="300" cy="300" r="44"/>
-          <circle class="ping p2" cx="300" cy="300" r="44"/>
-          <circle class="core" cx="300" cy="300" r="44"/>
-          <text class="core-t" x="300" y="297">NEW</text>
-          <text class="core-t" x="300" y="314">HEALTH</text>
-          <g class="blip" style="animation-delay:-2.25s"><circle class="halo" cx="300.0" cy="100.0" r="70"/><rect class="box" x="222.0" y="72.0" width="156" height="56"/><path class="corner" d="M222.0 84.0V72.0H234.0M366.0 72.0H378.0V84.0M378.0 116.0V128.0H366.0M234.0 128.0H222.0V116.0"/><text class="lab" x="300.0" y="100.0">FOUNDERS</text><text class="sub" x="300.0" y="117.0">THE PRODUCT</text></g><g class="blip" style="animation-delay:-8.25s"><circle class="halo" cx="473.2" cy="400.0" r="70"/><rect class="box" x="395.2" y="372.0" width="156" height="56"/><path class="corner" d="M395.2 384.0V372.0H407.2M539.2 372.0H551.2V384.0M551.2 416.0V428.0H539.2M407.2 428.0H395.2V416.0"/><text class="lab" x="473.2" y="400.0">DOCTORS</text><text class="sub" x="473.2" y="417.0">THE TRUST</text></g><g class="blip" style="animation-delay:-5.25s"><circle class="halo" cx="126.8" cy="400.0" r="70"/><rect class="box" x="48.8" y="372.0" width="156" height="56"/><path class="corner" d="M48.8 384.0V372.0H60.8M192.8 372.0H204.8V384.0M204.8 416.0V428.0H192.8M60.8 428.0H48.8V416.0"/><text class="lab" x="126.8" y="400.0">INVESTORS</text><text class="sub" x="126.8" y="417.0">THE CAPITAL</text></g>
+          <g clip-path="url(#vcF)"><use href="#vD" fill="url(#vHatch)"/><use href="#vI" fill="url(#vHatch)"/></g>
+          <g clip-path="url(#vcD)"><use href="#vI" fill="url(#vHatch)"/></g>
+          <g clip-path="url(#vcF)"><g clip-path="url(#vcD)"><use class="core" href="#vI"/></g></g>
+          <use class="ring" href="#vF"/><use class="ring" href="#vD"/><use class="ring" href="#vI"/>
+          <g class="core-g"><text class="core-t" x="300" y="298">NEW</text><text class="core-t" x="300" y="317">HEALTH</text><animate attributeName="opacity" from="0" to="1" dur=".5s" begin="vIy.end-0.4s" fill="freeze"/></g>
+          <text class="lab" x="300" y="122">FOUNDERS</text><text class="sub" x="300" y="146">the product</text>
+          <text class="lab" x="449" y="390">DOCTORS</text><text class="sub" x="449" y="414">the trust</text>
+          <text class="lab" x="151" y="390">INVESTORS</text><text class="sub" x="151" y="414">the capital</text>
         </svg>
-        <figcaption><span>[ 3 profiles · 1 room ]</span><span>Brussels · 28.01.2027</span></figcaption>
       </figure>
     </div>
     <p class="how"><b>How we introduce you</b>Before the day, we ask every guest who they want to meet. 48 hours before, each guest gets up to three introductions by email. On the day, doctors and founders meet in corner A, investors in corner B.</p>
@@ -561,5 +534,13 @@
     <span>#NewHealth</span>
   </div>
 </footer>
+<script>
+(function(){var f=document.querySelector('.venn svg');if(!f||!('IntersectionObserver' in window)||!f.pauseAnimations)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var A={vF:[300,100],vD:[473.2,400],vI:[126.8,400]};
+Object.keys(A).forEach(function(k){var c=document.getElementById(k);c.setAttribute('cx',A[k][0]);c.setAttribute('cy',A[k][1]);});
+f.querySelector('.core-g').setAttribute('opacity','0');
+var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();document.getElementById('vFx').beginElement();document.getElementById('vFy').beginElement();}},{threshold:.35});o.observe(f);})();
+</script>
 </body>
 </html>
