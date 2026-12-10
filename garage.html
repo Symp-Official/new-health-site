@@ -95,6 +95,9 @@
   .venn .core-t{font-family:var(--sans);font-weight:900;font-size:17px;letter-spacing:.06em;text-anchor:middle;fill:var(--noir)}
   .venn .lab{font-family:var(--sans);font-weight:900;font-size:21px;letter-spacing:.05em;text-anchor:middle;fill:var(--noir)}
   .venn .sub{font-family:var(--serif);font-style:italic;font-size:19px;text-anchor:middle;fill:var(--encre)}
+  .venn .eco{fill:none;stroke:var(--encre);stroke-width:2;stroke-dasharray:2 9;stroke-linecap:round}
+  .venn .eco-bg{fill:var(--papier)}
+  .venn .eco-t{font-family:var(--sans);font-weight:800;font-size:15px;letter-spacing:.12em;text-anchor:middle;fill:var(--encre)}
   @media (max-width:900px){.room-split{grid-template-columns:minmax(0,1fr)}.venn{max-width:440px}}
   .room .how{margin-top:40px;max-width:780px;font-family:var(--serif);font-size:clamp(19px,1.8vw,22px);line-height:1.4}
   .room .how b{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--encre);display:block;margin-bottom:8px}
@@ -354,24 +357,24 @@
     <div class="room-split">
       <div>
         <h2>Founders, doctors, investors.</h2>
-        <p class="intro">A health app can now be built in a weekend. Getting a doctor to trust it and an investor to back it still takes meeting them.</p>
+        <p class="intro">Building a health product gets faster every year. Getting a doctor to trust it and an investor to back it still takes meeting them.</p>
         <ul class="why">
-          <li><span>Founders</span>Meet investors, and the doctors who can check your product or join your scientific board.</li>
+          <li><span>Founders</span>Meet other founders, investors, and the doctors who can check your product or join your scientific board.</li>
           <li><span>Doctors</span>Meet the startups looking for a medical lead or an advisor, and see what is being built in your field.</li>
           <li><span>Investors</span>Meet the companies, and the doctors who can tell you whether the science holds.</li>
+          <li><span>Health partners</span>Insurers, public payers, hospitals and pharma: meet the startups you could reimburse, buy from or work with.</li>
         </ul>
       </div>
       <figure class="venn">
-        <svg viewBox="20 20 560 540" role="img" aria-label="Founders bring the product, doctors the trust, investors the capital. New Health is where the three meet.">
+        <svg viewBox="-20 -20 640 640" role="img" aria-label="Founders bring the product, doctors the trust, investors the capital. New Health is where the three meet, with insurers, public payers, hospitals and pharma around them.">
           <defs>
             <circle id="vF" cx="300.0" cy="212.0" r="150"><animate id="vLoop" attributeName="cx" values="300.0;300.0;300.0;300.0" keyTimes="0;.42;.68;1" calcMode="spline" keySplines="0 0 1 1;.5 0 .3 1;.45 0 .2 1" dur="7s" begin="indefinite" repeatCount="indefinite"/><animate attributeName="cy" values="212.0;212.0;172.0;212.0" keyTimes="0;.42;.68;1" calcMode="spline" keySplines="0 0 1 1;.5 0 .3 1;.45 0 .2 1" dur="7s" begin="vLoop.begin" repeatCount="indefinite"/></circle><circle id="vD" cx="376.2" cy="344.0" r="150"><animate attributeName="cx" values="376.2;376.2;410.9;376.2" keyTimes="0;.42;.68;1" calcMode="spline" keySplines="0 0 1 1;.5 0 .3 1;.45 0 .2 1" dur="7s" begin="vLoop.begin" repeatCount="indefinite"/><animate attributeName="cy" values="344.0;344.0;364.0;344.0" keyTimes="0;.42;.68;1" calcMode="spline" keySplines="0 0 1 1;.5 0 .3 1;.45 0 .2 1" dur="7s" begin="vLoop.begin" repeatCount="indefinite"/></circle><circle id="vI" cx="223.8" cy="344.0" r="150"><animate attributeName="cx" values="223.8;223.8;189.1;223.8" keyTimes="0;.42;.68;1" calcMode="spline" keySplines="0 0 1 1;.5 0 .3 1;.45 0 .2 1" dur="7s" begin="vLoop.begin" repeatCount="indefinite"/><animate attributeName="cy" values="344.0;344.0;364.0;344.0" keyTimes="0;.42;.68;1" calcMode="spline" keySplines="0 0 1 1;.5 0 .3 1;.45 0 .2 1" dur="7s" begin="vLoop.begin" repeatCount="indefinite"/></circle>
-            <pattern id="vHatch" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="28" height="28" fill="#E8E8EC"/><g><rect x="0" width="14" height="28" fill="#15239B"/><rect x="-28" width="14" height="28" fill="#15239B"/><rect x="28" width="14" height="28" fill="#15239B"/><animateTransform attributeName="transform" type="translate" from="0 0" to="28 0" dur="1.6s" begin="vLoop.begin" repeatCount="indefinite"/></g></pattern>
             <clipPath id="vcF"><use href="#vF"/></clipPath>
             <clipPath id="vcD"><use href="#vD"/></clipPath>
             <clipPath id="vcI"><use href="#vI"/></clipPath>
           </defs>
-          <g clip-path="url(#vcF)"><use href="#vD" fill="url(#vHatch)"/><use href="#vI" fill="url(#vHatch)"/></g>
-          <g clip-path="url(#vcD)"><use href="#vI" fill="url(#vHatch)"/></g>
+          <g class="eco-g"><circle class="eco" cx="300" cy="300" r="300"/><rect class="eco-bg" x="26" y="72" width="124" height="32"/><text class="eco-t" x="88" y="93">INSURERS</text><rect class="eco-bg" x="420" y="72" width="184" height="32"/><text class="eco-t" x="512" y="93">PUBLIC PAYERS</text><rect class="eco-bg" x="20" y="496" width="136" height="32"/><text class="eco-t" x="88" y="517">HOSPITALS</text><rect class="eco-bg" x="462" y="496" width="100" height="32"/><text class="eco-t" x="512" y="517">PHARMA</text></g>
+          
           <g clip-path="url(#vcF)"><g clip-path="url(#vcD)"><use class="core" href="#vI"/></g></g>
           <use class="ring" href="#vF"/><use class="ring" href="#vD"/><use class="ring" href="#vI"/>
           <g class="core-g"><text class="core-t" x="300" y="298">NEW</text><text class="core-t" x="300" y="317">HEALTH</text><animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;.44;.52;.86;.95;1" dur="7s" begin="vLoop.begin" repeatCount="indefinite"/></g>
@@ -392,7 +395,7 @@
     </div>
     <div>
       <h2>Paris was too small.</h2>
-      <p class="intro">We launched New Health in Paris on 25 November 2026, with one evening and one manifesto. The evening sold out and the waitlist kept growing. So the next one is a full day, in Brussels, for founders, investors and doctors from across Europe.</p>
+      <p class="intro">We launched New Health in Paris on 25 November 2026, with one evening and one manifesto. The evening sold out, the waitlist kept growing, and more than 20 health startups asked to join the network in the two weeks that followed. So the next one is a full day, in Brussels, for founders, investors and doctors from across Europe.</p>
     </div>
   </div>
 </section>
@@ -404,19 +407,19 @@
     <p class="intro">Doctors are stretched thin, AI is taking on part of the daily work of the clinic, people track their sleep and heart rate every day, and care is moving out of the hospital into clinics, gyms and workplaces. The talks start from these changes, and from the two questions founders keep asking: who pays, and how the product reaches people.</p>
     <p class="intro" style="margin-top:18px">Talks run 30 to 45 minutes, with a moderator and up to three speakers. Between talks, the floor opens into five corners. Speakers are announced here as they confirm.</p>
     <ul class="times" style="margin-top:40px">
-      <li><time>08:30</time><div><b>Doors and coffee</b><small>Coffee and something to eat, on us.</small></div></li>
+      <li><time>08:30</time><div><b>Doors and coffee</b><small>Coffee and wristbands. The colour of yours shows your role, so doctors, founders and investors can find each other.</small></div></li>
       <li><time>09:15</time><div><b>Opening: New Health</b><small>Symp and Riva open the day with the manifesto and the network behind it.</small></div></li>
-      <li><time>09:30</time><div><b>AI and the data layer</b><small>How AI has entered clinical practice. On one side, the tools that are changing doctors' day-to-day work. On the other, the data patients now collect on their own.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
-      <li><time>10:15</time><div><b>Who pays: working with insurers and mutualities</b><small>A moderated debate on what insurers and mutualities reimburse today, what evidence they ask for, and how to change what gets covered.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
+      <li><time>09:30</time><div><b>AI and the data layer</b><small>People already ask AI assistants about their health before they see a doctor, and wearables measure them every day. This panel asks what happens when that data and those answers reach a doctor, and who should act on them.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
+      <li><time>10:15</time><div><b>Who pays: working with insurers and mutualities</b><small>Most of what health startups sell sits outside what the public system reimburses. What insurers and mutualities pay for today, and what a startup has to show before they pay for more.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
       <li class="tbc"><time>11:00</time><div><b>Break</b><small>Corners open.</small></div></li>
-      <li><time>11:30</time><div><b>First customers</b><small>Three founders, three routes to their first customers: selling direct, going through prescribers, or going through a payer.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
-      <li class="tbc"><time>12:15</time><div><b>Lunch</b><small>Healthy food trucks drive into the garage.</small></div></li>
-      <li><time>13:30</time><div><b>What doctors wish founders knew</b><small>Doctors question founders on what they need from your software, how to bring them onto your medical board and what role to give them, and where their work is heading as health tech changes.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
-      <li><time>14:15</time><div><b>The future of the clinic</b><small>Clinics, gyms, clubs and workplaces are starting to share one job. What a place for health looks like when most of the follow-up happens online.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
-      <li class="tbc"><time>15:00</time><div><b>Break and pitch tables</b><small>Investors open two-minute slots at their tables. Startups book one and get a first reaction face to face.</small></div></li>
-      <li><time>15:45</time><div><b>What investors back, stage by stage</b><small>Pre-seed, seed and Series A investors on what they look for at each stage, and what a health startup needs to show before its next round.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
-      <li><time>16:30</time><div><b>Making it work across Europe</b><small>One continent, many health systems. Policymakers and founders on why selling in several countries is still hard, and what would make it easier now that the European Health Data Space is law.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
-      <li><time>17:00</time><div><b>Closing: what New Health does next</b><small>Symp and Riva on what the network has done since Paris and what comes next.</small></div></li>
+      <li><time>11:30</time><div><b>First customers</b><small>Three founders, three routes to their first customers. Each has seven minutes to say where those customers came from, with one number and one mistake, before questions from the room.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
+      <li class="tbc"><time>12:15</time><div><b>Break</b><small>Corners open.</small></div></li>
+      <li><time>13:30</time><div><b>What doctors wish founders knew</b><small>Health startups need doctors on their medical board, in their team and among their first users. Doctors and founders explain how they work together, from the first call to the product decisions doctors changed, and what still works a year later. Then the room asks.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
+      <li><time>14:15</time><div><b>The future of the clinic</b><small>Care is moving into gyms, clubs and online clinics. People who run different versions of that place discuss what people come for, and what still needs a doctor in the room.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
+      <li class="tbc"><time>15:00</time><div><b>Break</b><small>Corners open.</small></div></li>
+      <li><time>15:45</time><div><b>What investors back</b><small>Health investors each tell the story of one deal they backed and one they passed on, and what decided it.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
+      <li><time>16:30</time><div><b>Making it work across Europe</b><small>A health startup that works in one country often stalls at the next border, because reimbursement and data rules change. Founders and policymakers discuss what it takes to build a European champion in health.</small><div class="who"><span class="p mod soon">Moderator · to come</span><span class="p soon">Speakers · to come</span></div></div></li>
+      <li><time>17:00</time><div><b>Closing: what New Health does next</b><small>Symp and Riva on what New Health does next in 2027, and how to join the network.</small></div></li>
       <li class="tbc"><time>17:30</time><div><b>Drinks</b><small>Until late.</small></div></li>
     </ul>
   </div>
@@ -429,7 +432,7 @@
     <p class="intro">When the stage pauses, pick a corner.</p>
     <div class="todo">
       <article class="task"><div class="top"><span class="code">CORNER A</span></div><h3>Doctors and founders</h3><p>Founders bring their questions, doctors answer them.</p></article>
-      <article class="task"><div class="top"><span class="code">CORNER B</span></div><h3>Investors</h3><p>European funds, all day. Two-minute pitches at 15:00.</p></article>
+      <article class="task"><div class="top"><span class="code">CORNER B</span></div><h3>Investors</h3><p>European funds, all day.</p></article>
       <article class="task"><div class="top"><span class="code">CORNER C</span></div><h3>Health and sport</h3><p>Gyms, clubs and coaches turning into places for health.</p></article>
       <article class="task"><div class="top"><span class="code">CORNER D</span></div><h3>Try it</h3><p>Products from the companies in the room, to try on the spot.</p></article>
       <article class="task"><div class="top"><span class="code">CORNER E</span></div><h3>Fuel bar</h3><p>Coffee in the morning, shakes at the end of the day.</p></article>
@@ -462,13 +465,12 @@
       <div>
         <div class="label" data-n="06">The venue</div>
         <h2>WAT Garage.</h2>
-        <p class="intro">WAT is the tech hub Thibaud Elzière, co-founder of Hexa, is building in Brussels for Europe's early-stage founders. From 18 January 2027, up to 200 founders selected from across Europe will spend a year in the garage, with direct access to about forty partner funds. Health and biotech is one of the sectors it recruits from. Its permanent home, WAT(bxl), a 10,000 m² hub, opens next door later in 2027.</p>
+        <p class="intro">WAT is the tech hub Thibaud Elzière, co-founder of Hexa, is building in Brussels. From 18 January 2027, up to 200 founders selected from across Europe will spend a year in the garage, with direct access to about forty partner funds. Health and biotech is one of the sectors it recruits from. Its permanent home, WAT(bxl), a 10,000 m² hub, opens next door later in 2027.</p>
         <p class="intro" style="margin-top:18px">The garage is a former Renault showroom.</p>
         <ul class="facts">
           <li><b>SHAPE</b>Round, glass all around, the name still on the crown</li>
-          <li><b>THE DAY</b>One stage, five corners, room for the food trucks</li>
-          <li><b>RAMP</b>Cars used to drive in. Food trucks can too</li>
-          <li><b>STATUS</b>Being fitted out for events. More photos to come</li>
+          <li><b>THE DAY</b>One stage and five corners</li>
+                    <li><b>STATUS</b>Being fitted out for events. More photos to come</li>
           <li><b>ADDRESS</b>In your invite</li>
         </ul>
       </div>
@@ -505,8 +507,7 @@
     <div class="label" data-n="08">Asked at the counter</div>
     <h2>Questions.</h2>
     <div class="faq">
-      <details><summary>Is lunch included?</summary><p>Morning coffee is on us. At lunch, healthy food trucks drive into the garage, and lunch is on you.</p></details>
-      <details><summary>Can my startup pitch?</summary><p>Yes. At 15:00, investors open two-minute slots at their tables and startups book one. Say in your Luma request that you are looking for investors.</p></details>
+      <details><summary>Can I meet investors?</summary><p>Yes. Corner B is for investors. Say in your Luma request that you are looking for investors, and we use it to plan your introductions.</p></details>
       <details><summary>Do I have to stay all day?</summary><p>No. Come for the talks you care about.</p></details>
       <details><summary>Is this a longevity event?</summary><p>No. It's about how companies that help people feel better day to day get built, funded and trusted.</p></details>
       <details><summary>Why Brussels?</summary><p>It's the capital of Europe, less than two hours by train from Paris, Amsterdam and Cologne.</p></details>
